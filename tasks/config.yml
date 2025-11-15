@@ -1,0 +1,13 @@
+---
+- name: >-
+    {{ role_name }} | Configure {{ service }} 
+  become: true
+  ansible.builtin.template:
+    src: "{{ config_template }}"
+    dest: "{{ config_path }}"
+  # owner: root
+  # group: root
+  # mode: '0644'
+  notify: restart-service
+  tags: [lighthouse, config]
+

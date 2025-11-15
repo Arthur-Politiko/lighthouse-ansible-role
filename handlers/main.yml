@@ -1,0 +1,10 @@
+---
+- name: >-
+    {{ role_name }} | Service {{ service }} should be restarted
+  # become: true
+  # ansible.builtin.service:
+  #   name: nginx
+  #   state: restarted
+  set_fact:
+    service_ensure: "restarted"
+  listen: 'restart-service'

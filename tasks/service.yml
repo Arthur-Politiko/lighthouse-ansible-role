@@ -1,0 +1,10 @@
+---
+- name: >-
+    Ensure {{ service }}
+    is enabled: {{ service_enable }}
+    and state: {{ service_ensure }}
+  service:
+    name: "{{ service }}"
+    enabled: "{{ service_enable }}"
+    state: "{{ service_ensure }}"
+  become: true

@@ -1,0 +1,27 @@
+---
+role_name: 'lighthouse'
+#version: 'latest'
+service_ensure: 'started'
+service_enable: true
+
+
+
+#Type of installation (package,source)
+lighthouse_setup: 'package'
+#Flag for remove vector from host(disabled by default)
+lighthouse_remove: false
+#Flag for full remove(incl app and config), use vector_remove + vector_remove_full
+lighthouse_remove_full: false
+
+repo_path: 'https://github.com/VKCOM/lighthouse.git'
+lighthouse_path: '/var/www/lighthouse'
+
+service: 'nginx'
+service_user: 'www-data'
+service_group: 'www-data'
+
+config_path: '/etc/nginx/sites-available/default'
+config_template: 'nginx.lighthouse.j2'
+
+endpoint_user: clickhouse
+endpoint_password: .clickhouse

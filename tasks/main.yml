@@ -1,0 +1,40 @@
+---
+- name: Lighthouse | Install nginx
+  become: true
+  ansible.builtin.apt:
+    name: "{{ service }}"
+    state: present
+  tags: ["lighthouse", "lighthouse.install"]
+
+- name: Lighthouse | Remove repo from disk
+  become: true
+  ansible.builtin.file:
+    path: "{{ lighthouse_path }}"
+    state: absent
+
+- name: Lighthouse | Download from github
+  become: true
+  #become_user: www-data
+  ansible.builtin.git:
+    repo: "{{ repo_path }}"
+    version: "master"
+    dest: "{{ lighthouse_path }}"
+  tags: ["lighthouse", "lighthouse.deploy"]
+
+- name: Lighthouse | Set permissions
+  become: true
+  ansible.builtin.file:
+    path: "{{ lighthouse_path }}"
+    state: directory
+    recurse: true
+    owner: "{{ service_user }}"
+    group: "{{ service_group }}"
+    mode: '0755'
+  tags: ["lighthouse", "lighthouse.deploy"]
+
+- name: "Notify Handlers Now"
+  meta: flush_handlers
+
+- include_tasks: service.yml
+  tags: [always]
+
